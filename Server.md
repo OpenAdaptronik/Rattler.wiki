@@ -1,6 +1,16 @@
 ## Firewall
+Eine Firewall um lediglich die Benötigten Ports nach außen freizugeben.
+
 ### Install firewalld
+```bash
+sudo apt-get update
+sudo apt-get install firewalld
+```
+
 ### firewalld Config
+#### Änderungen
+Änderungen an der Firewall werden generell der aktuell laufenden Instanz hinzugefügt, jedoch werden diese bei einem Neustart nicht wieder hergestellt. Somit können Änderungen in der Aktuell laufenden Instanz getestet werden und bei Fehlern reicht ein Neustart des Servers aus. 
+Damit die Änderungen persistent geschrieben werden muss man den Befehl `firewall-cmd --permanent`ausführen.
 
 ## Database
 ### Install MariaDB
