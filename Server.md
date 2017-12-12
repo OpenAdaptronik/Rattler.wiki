@@ -59,7 +59,11 @@ CREATE USER 'rattler'@'localhost' IDENTIFIED BY '<PASSWORT>';
 GRANT ALL PRIVILEGES ON rattler.* TO 'rattler'@'localhost';
 FLUSH PRIVILEGES;
 ```
-
+## Memcached
+### Installieren
+```bash
+sudo apt-get install memcached
+```
 ## SSL Certs
 
 ### Install certbot
