@@ -65,11 +65,38 @@ FLUSH PRIVILEGES;
 sudo apt-get install memcached
 ```
 ## SSL Certs
-
 ### Install certbot
-
 ### Use certbot
 ### certbot Config
+
+## Python und Pip
+```bash
+sudo apt-get install python3 python3-pip python3-dev
+sudo pip3 install virtualenv
+```
+
+## Sourcen
+Die Sourcen werden unter `/usr/share/nginx/rattler` ausgecheckt
+```bash
+mkdir -p /usr/share/nginx
+cd /usr/share/nginx
+git clone git@github.com:IT-PM-OpenAdaptronik/Webapp.git rattler
+cd rattler
+virtualenv venv
+source venv/bin/activate
+pip install gunicorn
+pip install --no-cache-dir -r requirements.txt
+python manage.py migrate
+python manage.py collectstatic
+deactivate
+```
+
+## Gunicorn
+```bash
+sudo ln -s /usr/share/nginx/rattler/host/gunicorn/gunicorn.service /etc/systemd/system
+sudo systemctl start gunicorn
+sudo systemctl enable gunicorn
+```
 
 ## Nginx
 Nginx dient als ReverseProxy, damit nicht jede anfrage an das Django-Projekt weitergegeben werden.
@@ -78,7 +105,9 @@ Nginx dient als ReverseProxy, damit nicht jede anfrage an das Django-Projekt wei
 [Anleitung](http://nginx.org/en/linux_packages.html#stable)
 
 ### Nginx Config
-
-## Mail
-### Install XYZ
-### Configure XYZ
+Die Konfiguration von Nginx liegt im Repository unter `host/nginx/rattler.conf`.
+```bash
+ln -s /usr/share/nginx/rattler/host/nginx/rattler.conf /etc/nginx/conf.d/
+mv /etc/nginx/conf.d/default.conf /etc/nginx/conf.d/default.conf.back
+sudo systemctl restart nginx
+```
